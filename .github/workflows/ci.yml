@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & unit tests
+    runs-on: macos-15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Resolve simulator
+        id: sim
+        run: |
+          OS_VERSION=$(xcrun simctl list runtimes available -j \
+            | python3 -c "import json,sys; r=json.load(sys.stdin)['runtimes']; ios=sorted([x for x in r if x['isAvailable'] and x['identifier'].startswith('com.apple.CoreSimulator.SimRuntime.iOS')], key=lambda x: x['version'], reverse=True); print(ios[0]['version'].split('-')[0] if ios else '18.0')")
+          echo "destination=platform=iOS Simulator,name=iPhone 16,OS=$OS_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project TalentBridge.xcodeproj \
+            -scheme TalentBridge \
+            -destination '${{ steps.sim.outputs.destination }}' \
+            CODE_SIGNING_ALLOWED=NO \
+            -skipMacroValidation
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project TalentBridge.xcodeproj \
+            -scheme TalentBridge \
+            -destination '${{ steps.sim.outputs.destination }}' \
+            CODE_SIGNING_ALLOWED=NO \
+            -skipMacroValidation \
+            -resultBundlePath TestResults.xcresult

@@ -1,0 +1,174 @@
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+enum UserRole {
+    ADMIN @enum(value: "admin")
+    COMPANY @enum(value: "company")
+    CANDIDATE @enum(value: "candidate")
+}
+
+enum JobStatus {
+    DRAFT @enum(value: "draft")
+    PENDING_REVIEW @enum(value: "pending_review")
+    PUBLISHED @enum(value: "published")
+    REJECTED @enum(value: "rejected")
+    UNPUBLISHED @enum(value: "unpublished")
+}
+
+enum EmploymentType {
+    FULL_TIME @enum(value: "full_time")
+    PART_TIME @enum(value: "part_time")
+    CONTRACT @enum(value: "contract")
+    INTERNSHIP @enum(value: "internship")
+    REMOTE @enum(value: "remote")
+}
+
+enum JobLevel {
+    JUNIOR @enum(value: "junior")
+    MID @enum(value: "mid")
+    SENIOR @enum(value: "senior")
+    LEAD @enum(value: "lead")
+    PRINCIPAL @enum(value: "principal")
+}
+
+enum ApplicationStatus {
+    SUBMITTED @enum(value: "submitted")
+    REVIEWED @enum(value: "reviewed")
+    REJECTED @enum(value: "rejected")
+    ACCEPTED @enum(value: "accepted")
+}
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    role: UserRole!
+    createdAt: DateTime! @rename(attribute: "created_at")
+}
+
+type Company {
+    id: ID!
+    name: String!
+    city: String
+    description: String
+    website: String
+}
+
+type Job {
+    id: ID!
+    title: String!
+    description: String!
+    city: String!
+    employmentType: EmploymentType! @rename(attribute: "employment_type")
+    level: JobLevel!
+    salaryMin: Int @rename(attribute: "salary_min")
+    salaryMax: Int @rename(attribute: "salary_max")
+    status: JobStatus!
+    publishedAt: DateTime @rename(attribute: "published_at")
+    company: Company! @belongsTo
+    isSaved: Boolean @field(resolver: "App\\Interfaces\\GraphQL\\Fields\\JobFields@isSaved")
+}
+
+type Application {
+    id: ID!
+    status: ApplicationStatus!
+    coverLetter: String @rename(attribute: "cover_letter")
+    createdAt: DateTime! @rename(attribute: "created_at")
+    job: Job! @belongsTo
+    candidate: User! @belongsTo(relation: "candidate")
+}
+
+type SavedJob {
+    id: ID!
+    savedAt: DateTime! @rename(attribute: "created_at")
+    job: Job! @belongsTo
+}
+
+type AuthPayload {
+    token: String!
+    user: User!
+}
+
+type JobPaginator {
+    data: [Job!]!
+    paginatorInfo: PaginatorInfo!
+}
+
+type PaginatorInfo {
+    currentPage: Int!
+    lastPage: Int!
+    total: Int!
+    perPage: Int!
+    hasMorePages: Boolean!
+}
+
+input CreateJobInput {
+    title: String!
+    description: String!
+    city: String!
+    employmentType: EmploymentType!
+    level: JobLevel!
+    salaryMin: Int
+    salaryMax: Int
+}
+
+type Query {
+    me: User @auth
+
+    jobs(
+        city: String
+        type: EmploymentType
+        level: JobLevel
+        keyword: String
+        sort: String = "newest"
+        page: Int = 1
+        perPage: Int = 15
+    ): JobPaginator! @field(resolver: "App\\Interfaces\\GraphQL\\Queries\\JobsQuery")
+
+    job(id: ID!): Job @field(resolver: "App\\Interfaces\\GraphQL\\Queries\\JobQuery")
+
+    savedJobs: [SavedJob!]! @guard @field(resolver: "App\\Interfaces\\GraphQL\\Queries\\SavedJobsQuery")
+
+    myApplications: [Application!]! @guard @field(resolver: "App\\Interfaces\\GraphQL\\Queries\\MyApplicationsQuery")
+
+    companyApplications: [Application!]! @guard @field(resolver: "App\\Interfaces\\GraphQL\\Queries\\CompanyApplicationsQuery")
+
+    pendingJobs(page: Int = 1): JobPaginator! @guard @field(resolver: "App\\Interfaces\\GraphQL\\Queries\\PendingJobsQuery")
+}
+
+type Mutation {
+    register(
+        name: String!
+        email: String!
+        password: String!
+        role: UserRole! = CANDIDATE
+    ): AuthPayload! @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\RegisterMutation")
+
+    login(email: String!, password: String!): AuthPayload!
+        @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\LoginMutation")
+
+    logout: Boolean! @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\LogoutMutation")
+
+    createJob(input: CreateJobInput!): Job!
+        @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\CreateJobMutation")
+
+    publishJob(id: ID!): Job!
+        @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\PublishJobMutation")
+
+    saveJob(jobId: ID!): SavedJob!
+        @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\SaveJobMutation")
+
+    unsaveJob(jobId: ID!): Boolean!
+        @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\UnsaveJobMutation")
+
+    applyToJob(jobId: ID!, coverLetter: String): Application!
+        @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\ApplyToJobMutation")
+
+    updateApplicationStatus(id: ID!, status: ApplicationStatus!): Application!
+        @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\UpdateApplicationStatusMutation")
+
+    approveJob(id: ID!): Job!
+        @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\ApproveJobMutation")
+
+    rejectJob(id: ID!, reason: String): Job!
+        @guard @field(resolver: "App\\Interfaces\\GraphQL\\Mutations\\RejectJobMutation")
+}

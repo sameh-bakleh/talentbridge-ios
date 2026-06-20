@@ -2,7 +2,7 @@
   "schemaNamespace": "TalentBridgeAPI",
   "input": {
     "operationSearchPaths": ["TalentBridge/Core/GraphQL/Operations/**/*.graphql"],
-    "schemaSearchPaths": ["../backend/talentbridge-api/graphql/schema.graphql"]
+    "schemaSearchPaths": ["graphql/schema.graphql"]
   },
   "output": {
     "testMocks": { "none": {} },
