@@ -1,0 +1,722 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00B161FA33CE3540FA2B52D1 /* TalentBridgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E81B33BFBC5DCF049651523 /* TalentBridgeApp.swift */; };
+		07F1FA5D1C0B087F79B33BF0 /* JobsListFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AED68161E38361EC4E43069 /* JobsListFeature.swift */; };
+		16F3034D04EA96C2231BA47A /* Observability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4DC7E52F41A5DB4C008B3A /* Observability.swift */; };
+		1701CC76F21CAA72326C4035 /* SavedJobsFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D45020D83ABA31E6214E69 /* SavedJobsFeature.swift */; };
+		1C36D3734B3D220801F6DFDB /* CasePaths in Frameworks */ = {isa = PBXBuildFile; productRef = A2465B46B984894263E365DF /* CasePaths */; };
+		27771BB40368B76C5605F60F /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 7440049EAB32B6EF3B654E35 /* Sentry */; };
+		404F2923109E1550AD48C028 /* JobsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD6CA773BCAFFF93871DC0B8 /* JobsListView.swift */; };
+		5214AC7CFD62889C44E731B8 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 58CF969607E01E111E033F34 /* ComposableArchitecture */; };
+		5AFC5229518DF8D2C177D2DB /* DomainModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92FEA1105A969ABCB06BE903 /* DomainModels.swift */; };
+		661FB7BC7129EEC85123EBFC /* AppFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BFBD2EF5BE6F293B775349 /* AppFeature.swift */; };
+		66DBB7824D63F35FF872183D /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = 06E871584B35D31415E5B03A /* Dependencies */; };
+		758AFB38B3F280CDB37DBA3B /* GraphQLError.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0FE3D43A34DF8FD95B27CB9 /* GraphQLError.swift */; };
+		758F33F2FDBF1938B54ED9DC /* ProfileFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7D3658EC6F384998C2FEA1 /* ProfileFeature.swift */; };
+		77DC487277F18CCDE0F0931B /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46ACD2B0834FD7C4F1F41A37 /* LoginView.swift */; };
+		793F62E8EACE70D7A599C621 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 774E150B7FA60ED77717AEFF /* ProfileView.swift */; };
+		80317E07F5DC500B68EE1565 /* LoginFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40FA38189AB3064ED1C86C93 /* LoginFeature.swift */; };
+		83A5E31506409C3D9F413B22 /* ApplicationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08704D467261D1DB697CD9C /* ApplicationsView.swift */; };
+		8613267F4542C4AD39533BFF /* AuthTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2EED4E7063765F7CE879E1E /* AuthTokenStore.swift */; };
+		8FCA8C54FCC11EA7B0164F53 /* SavedJobsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91C083342FA361D51060777 /* SavedJobsView.swift */; };
+		96BF56B5D8E72B11953719E8 /* Dependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC1E5435A42B95ADABF889E /* Dependencies.swift */; };
+		A3E1136A3A877FCEF23F0DF8 /* JobDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2DED1B74F02F64033464CE /* JobDetailView.swift */; };
+		B0943DBDEB9089E3DC7E8BE4 /* AppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A162866381569B4AAD3621 /* AppView.swift */; };
+		BEF2C566806C13AD8DA63C85 /* GraphQLClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 772DFBF56A3ECE4B5812D315 /* GraphQLClient.swift */; };
+		CB5AE3F305C58F65D3555588 /* FeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB0D6E841DF614E98A04CB9C /* FeatureTests.swift */; };
+		D108564D2EDADA3B988778AC /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = 8A831CA8229B0E4B9C8E29AB /* Dependencies */; };
+		D57A90DB03E22ACF70C866A8 /* SessionFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4437D5BBE2E5E1CB08A5B6 /* SessionFeature.swift */; };
+		D83EEC78BFA70915734A35AE /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 957E6F29A94436D26C9C5954 /* Components.swift */; };
+		EB67ACDCBD2622628582A152 /* ApplicationsFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DD0AE0C7825FEA901314DE6 /* ApplicationsFeature.swift */; };
+		EC613B3A726DB87E52AE1591 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = 19B3B408AAC7783C4D4121DA /* ComposableArchitecture */; };
+		F8EC32E3E098B52F31B29CBE /* JobDetailFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E8F02A5298CD9C47EB4E82 /* JobDetailFeature.swift */; };
+		FEB9564A3B0964546FFA45B1 /* CasePaths in Frameworks */ = {isa = PBXBuildFile; productRef = 383555E2C6A57BDC957852D2 /* CasePaths */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5D875166354738FF4FA839A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2A6B784594DB2A58A95956C1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 34A01E8117CC9B867F8B0CAF;
+			remoteInfo = TalentBridge;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0B60EF40B54A2C67E473F3A3 /* TalentBridge.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TalentBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0EC1E5435A42B95ADABF889E /* Dependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dependencies.swift; sourceTree = "<group>"; };
+		1D4DC7E52F41A5DB4C008B3A /* Observability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Observability.swift; sourceTree = "<group>"; };
+		1F2DED1B74F02F64033464CE /* JobDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobDetailView.swift; sourceTree = "<group>"; };
+		3A7D3658EC6F384998C2FEA1 /* ProfileFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileFeature.swift; sourceTree = "<group>"; };
+		40FA38189AB3064ED1C86C93 /* LoginFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginFeature.swift; sourceTree = "<group>"; };
+		46ACD2B0834FD7C4F1F41A37 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		4DD0AE0C7825FEA901314DE6 /* ApplicationsFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationsFeature.swift; sourceTree = "<group>"; };
+		4E81B33BFBC5DCF049651523 /* TalentBridgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalentBridgeApp.swift; sourceTree = "<group>"; };
+		5A4437D5BBE2E5E1CB08A5B6 /* SessionFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionFeature.swift; sourceTree = "<group>"; };
+		772DFBF56A3ECE4B5812D315 /* GraphQLClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphQLClient.swift; sourceTree = "<group>"; };
+		774E150B7FA60ED77717AEFF /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		7AED68161E38361EC4E43069 /* JobsListFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsListFeature.swift; sourceTree = "<group>"; };
+		92FEA1105A969ABCB06BE903 /* DomainModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainModels.swift; sourceTree = "<group>"; };
+		957E6F29A94436D26C9C5954 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		A2EED4E7063765F7CE879E1E /* AuthTokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthTokenStore.swift; sourceTree = "<group>"; };
+		A4E8F02A5298CD9C47EB4E82 /* JobDetailFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobDetailFeature.swift; sourceTree = "<group>"; };
+		A91C083342FA361D51060777 /* SavedJobsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedJobsView.swift; sourceTree = "<group>"; };
+		B4BFBD2EF5BE6F293B775349 /* AppFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFeature.swift; sourceTree = "<group>"; };
+		CDC07599A803F4B8BC02C96E /* TalentBridgeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TalentBridgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D08704D467261D1DB697CD9C /* ApplicationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationsView.swift; sourceTree = "<group>"; };
+		E0D45020D83ABA31E6214E69 /* SavedJobsFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedJobsFeature.swift; sourceTree = "<group>"; };
+		E0FE3D43A34DF8FD95B27CB9 /* GraphQLError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphQLError.swift; sourceTree = "<group>"; };
+		EB0D6E841DF614E98A04CB9C /* FeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureTests.swift; sourceTree = "<group>"; };
+		F7A162866381569B4AAD3621 /* AppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppView.swift; sourceTree = "<group>"; };
+		FD6CA773BCAFFF93871DC0B8 /* JobsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsListView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E3D0637AF795CFD2E7620DF3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5214AC7CFD62889C44E731B8 /* ComposableArchitecture in Frameworks */,
+				66DBB7824D63F35FF872183D /* Dependencies in Frameworks */,
+				1C36D3734B3D220801F6DFDB /* CasePaths in Frameworks */,
+				27771BB40368B76C5605F60F /* Sentry in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE25C65B33FC7F159963C940 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC613B3A726DB87E52AE1591 /* ComposableArchitecture in Frameworks */,
+				D108564D2EDADA3B988778AC /* Dependencies in Frameworks */,
+				FEB9564A3B0964546FFA45B1 /* CasePaths in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		251CC7407538AF2321972E0E /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				46C2FE3F872E613E1CD75AA2 /* Dependencies */,
+				B170784818CE0320FECBE69F /* DesignSystem */,
+				3CFA96E0E34573059A6B4BA6 /* Models */,
+				87E4357F94FAE0AE6D63518E /* Networking */,
+				B21C7E68BCD95468C8C700AD /* Observability */,
+				CE4C6FD9E05B8027474B7624 /* Storage */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		3BC2B981176F7FC41B1699A6 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B4BFBD2EF5BE6F293B775349 /* AppFeature.swift */,
+				F7A162866381569B4AAD3621 /* AppView.swift */,
+				5A4437D5BBE2E5E1CB08A5B6 /* SessionFeature.swift */,
+				4E81B33BFBC5DCF049651523 /* TalentBridgeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3CFA96E0E34573059A6B4BA6 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				92FEA1105A969ABCB06BE903 /* DomainModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		46C2FE3F872E613E1CD75AA2 /* Dependencies */ = {
+			isa = PBXGroup;
+			children = (
+				0EC1E5435A42B95ADABF889E /* Dependencies.swift */,
+			);
+			path = Dependencies;
+			sourceTree = "<group>";
+		};
+		5A0D64D43669E67D00890FD3 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				3A7D3658EC6F384998C2FEA1 /* ProfileFeature.swift */,
+				774E150B7FA60ED77717AEFF /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		5BCEA3E9653FDBBFCAC78FA9 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				9FE6115B5AAC16B0BE84F48F /* Applications */,
+				7584EC8B0E1785204532F03B /* Auth */,
+				8FF5790B06BD19A64414AA61 /* JobDetails */,
+				6865C5E06E08F8BE34E82C6B /* Jobs */,
+				5A0D64D43669E67D00890FD3 /* Profile */,
+				C87D2652E6786DED83331A92 /* SavedJobs */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		6865C5E06E08F8BE34E82C6B /* Jobs */ = {
+			isa = PBXGroup;
+			children = (
+				7AED68161E38361EC4E43069 /* JobsListFeature.swift */,
+				FD6CA773BCAFFF93871DC0B8 /* JobsListView.swift */,
+			);
+			path = Jobs;
+			sourceTree = "<group>";
+		};
+		69C8FA640A9B8B75C770A080 = {
+			isa = PBXGroup;
+			children = (
+				F7B95F121B8C8DC60BBBD8A9 /* TalentBridge */,
+				DD7FB424CE2D9964705C1598 /* TalentBridgeTests */,
+				9163C2DE867C792BDEF606CE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7584EC8B0E1785204532F03B /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				40FA38189AB3064ED1C86C93 /* LoginFeature.swift */,
+				46ACD2B0834FD7C4F1F41A37 /* LoginView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		87E4357F94FAE0AE6D63518E /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				772DFBF56A3ECE4B5812D315 /* GraphQLClient.swift */,
+				E0FE3D43A34DF8FD95B27CB9 /* GraphQLError.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		8FF5790B06BD19A64414AA61 /* JobDetails */ = {
+			isa = PBXGroup;
+			children = (
+				A4E8F02A5298CD9C47EB4E82 /* JobDetailFeature.swift */,
+				1F2DED1B74F02F64033464CE /* JobDetailView.swift */,
+			);
+			path = JobDetails;
+			sourceTree = "<group>";
+		};
+		9163C2DE867C792BDEF606CE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0B60EF40B54A2C67E473F3A3 /* TalentBridge.app */,
+				CDC07599A803F4B8BC02C96E /* TalentBridgeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9FE6115B5AAC16B0BE84F48F /* Applications */ = {
+			isa = PBXGroup;
+			children = (
+				4DD0AE0C7825FEA901314DE6 /* ApplicationsFeature.swift */,
+				D08704D467261D1DB697CD9C /* ApplicationsView.swift */,
+			);
+			path = Applications;
+			sourceTree = "<group>";
+		};
+		B170784818CE0320FECBE69F /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				957E6F29A94436D26C9C5954 /* Components.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		B21C7E68BCD95468C8C700AD /* Observability */ = {
+			isa = PBXGroup;
+			children = (
+				1D4DC7E52F41A5DB4C008B3A /* Observability.swift */,
+			);
+			path = Observability;
+			sourceTree = "<group>";
+		};
+		C87D2652E6786DED83331A92 /* SavedJobs */ = {
+			isa = PBXGroup;
+			children = (
+				E0D45020D83ABA31E6214E69 /* SavedJobsFeature.swift */,
+				A91C083342FA361D51060777 /* SavedJobsView.swift */,
+			);
+			path = SavedJobs;
+			sourceTree = "<group>";
+		};
+		CE4C6FD9E05B8027474B7624 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				A2EED4E7063765F7CE879E1E /* AuthTokenStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		DD7FB424CE2D9964705C1598 /* TalentBridgeTests */ = {
+			isa = PBXGroup;
+			children = (
+				EB0D6E841DF614E98A04CB9C /* FeatureTests.swift */,
+			);
+			path = TalentBridgeTests;
+			sourceTree = "<group>";
+		};
+		F7B95F121B8C8DC60BBBD8A9 /* TalentBridge */ = {
+			isa = PBXGroup;
+			children = (
+				3BC2B981176F7FC41B1699A6 /* App */,
+				251CC7407538AF2321972E0E /* Core */,
+				5BCEA3E9653FDBBFCAC78FA9 /* Features */,
+			);
+			path = TalentBridge;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1B76052FE01C14BB53877CF0 /* TalentBridgeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B9B5E706D6D1A71A2209EFB7 /* Build configuration list for PBXNativeTarget "TalentBridgeTests" */;
+			buildPhases = (
+				F40597137A042BC4D72546E7 /* Sources */,
+				EE25C65B33FC7F159963C940 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E789801040D91BBB86EEDC34 /* PBXTargetDependency */,
+			);
+			name = TalentBridgeTests;
+			packageProductDependencies = (
+				19B3B408AAC7783C4D4121DA /* ComposableArchitecture */,
+				8A831CA8229B0E4B9C8E29AB /* Dependencies */,
+				383555E2C6A57BDC957852D2 /* CasePaths */,
+			);
+			productName = TalentBridgeTests;
+			productReference = CDC07599A803F4B8BC02C96E /* TalentBridgeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		34A01E8117CC9B867F8B0CAF /* TalentBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F77774C05ACBED408EDF5D88 /* Build configuration list for PBXNativeTarget "TalentBridge" */;
+			buildPhases = (
+				98332AA16A7FF24DFD5FA804 /* Sources */,
+				E3D0637AF795CFD2E7620DF3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TalentBridge;
+			packageProductDependencies = (
+				58CF969607E01E111E033F34 /* ComposableArchitecture */,
+				06E871584B35D31415E5B03A /* Dependencies */,
+				A2465B46B984894263E365DF /* CasePaths */,
+				7440049EAB32B6EF3B654E35 /* Sentry */,
+			);
+			productName = TalentBridge;
+			productReference = 0B60EF40B54A2C67E473F3A3 /* TalentBridge.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2A6B784594DB2A58A95956C1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = D25D2B0E2BA662A108D10663 /* Build configuration list for PBXProject "TalentBridge" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 69C8FA640A9B8B75C770A080;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				172B430E1040F63D1E7E157D /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
+				030D29B45ED1084731C29310 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+				8473332A702F49A045A03DE6 /* XCRemoteSwiftPackageReference "swift-case-paths" */,
+				87BFAF9F2F96FB0B580E4A04 /* XCRemoteSwiftPackageReference "swift-dependencies" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9163C2DE867C792BDEF606CE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34A01E8117CC9B867F8B0CAF /* TalentBridge */,
+				1B76052FE01C14BB53877CF0 /* TalentBridgeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		98332AA16A7FF24DFD5FA804 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				661FB7BC7129EEC85123EBFC /* AppFeature.swift in Sources */,
+				B0943DBDEB9089E3DC7E8BE4 /* AppView.swift in Sources */,
+				EB67ACDCBD2622628582A152 /* ApplicationsFeature.swift in Sources */,
+				83A5E31506409C3D9F413B22 /* ApplicationsView.swift in Sources */,
+				8613267F4542C4AD39533BFF /* AuthTokenStore.swift in Sources */,
+				D83EEC78BFA70915734A35AE /* Components.swift in Sources */,
+				96BF56B5D8E72B11953719E8 /* Dependencies.swift in Sources */,
+				5AFC5229518DF8D2C177D2DB /* DomainModels.swift in Sources */,
+				BEF2C566806C13AD8DA63C85 /* GraphQLClient.swift in Sources */,
+				758AFB38B3F280CDB37DBA3B /* GraphQLError.swift in Sources */,
+				F8EC32E3E098B52F31B29CBE /* JobDetailFeature.swift in Sources */,
+				A3E1136A3A877FCEF23F0DF8 /* JobDetailView.swift in Sources */,
+				07F1FA5D1C0B087F79B33BF0 /* JobsListFeature.swift in Sources */,
+				404F2923109E1550AD48C028 /* JobsListView.swift in Sources */,
+				80317E07F5DC500B68EE1565 /* LoginFeature.swift in Sources */,
+				77DC487277F18CCDE0F0931B /* LoginView.swift in Sources */,
+				16F3034D04EA96C2231BA47A /* Observability.swift in Sources */,
+				758F33F2FDBF1938B54ED9DC /* ProfileFeature.swift in Sources */,
+				793F62E8EACE70D7A599C621 /* ProfileView.swift in Sources */,
+				1701CC76F21CAA72326C4035 /* SavedJobsFeature.swift in Sources */,
+				8FCA8C54FCC11EA7B0164F53 /* SavedJobsView.swift in Sources */,
+				D57A90DB03E22ACF70C866A8 /* SessionFeature.swift in Sources */,
+				00B161FA33CE3540FA2B52D1 /* TalentBridgeApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F40597137A042BC4D72546E7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB5AE3F305C58F65D3555588 /* FeatureTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E789801040D91BBB86EEDC34 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 34A01E8117CC9B867F8B0CAF /* TalentBridge */;
+			targetProxy = 5D875166354738FF4FA839A3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0514FD1E5A35783C808C27EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TalentBridge;
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		0EE0D944CE5948347450E257 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_DEBUG_DYLIB = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sameh.talentbridge;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		28730E57DEE6AB83B8C6AA1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TalentBridge;
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		40CEA9767A42D974FF5FE5FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sameh.talentbridge.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TalentBridge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TalentBridge";
+			};
+			name = Debug;
+		};
+		D778CF2776F1CE29C1CC594E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_DEBUG_DYLIB = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sameh.talentbridge;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F5A46758AF796990F026AA52 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sameh.talentbridge.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TalentBridge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TalentBridge";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B9B5E706D6D1A71A2209EFB7 /* Build configuration list for PBXNativeTarget "TalentBridgeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40CEA9767A42D974FF5FE5FE /* Debug */,
+				F5A46758AF796990F026AA52 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D25D2B0E2BA662A108D10663 /* Build configuration list for PBXProject "TalentBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0514FD1E5A35783C808C27EA /* Debug */,
+				28730E57DEE6AB83B8C6AA1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F77774C05ACBED408EDF5D88 /* Build configuration list for PBXNativeTarget "TalentBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0EE0D944CE5948347450E257 /* Debug */,
+				D778CF2776F1CE29C1CC594E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		030D29B45ED1084731C29310 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.36.0;
+			};
+		};
+		172B430E1040F63D1E7E157D /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-composable-architecture";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.17.0;
+			};
+		};
+		8473332A702F49A045A03DE6 /* XCRemoteSwiftPackageReference "swift-case-paths" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-case-paths";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.7.0;
+			};
+		};
+		87BFAF9F2F96FB0B580E4A04 /* XCRemoteSwiftPackageReference "swift-dependencies" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-dependencies";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		06E871584B35D31415E5B03A /* Dependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 87BFAF9F2F96FB0B580E4A04 /* XCRemoteSwiftPackageReference "swift-dependencies" */;
+			productName = Dependencies;
+		};
+		19B3B408AAC7783C4D4121DA /* ComposableArchitecture */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 172B430E1040F63D1E7E157D /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = ComposableArchitecture;
+		};
+		383555E2C6A57BDC957852D2 /* CasePaths */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8473332A702F49A045A03DE6 /* XCRemoteSwiftPackageReference "swift-case-paths" */;
+			productName = CasePaths;
+		};
+		58CF969607E01E111E033F34 /* ComposableArchitecture */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 172B430E1040F63D1E7E157D /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = ComposableArchitecture;
+		};
+		7440049EAB32B6EF3B654E35 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 030D29B45ED1084731C29310 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
+		8A831CA8229B0E4B9C8E29AB /* Dependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 87BFAF9F2F96FB0B580E4A04 /* XCRemoteSwiftPackageReference "swift-dependencies" */;
+			productName = Dependencies;
+		};
+		A2465B46B984894263E365DF /* CasePaths */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8473332A702F49A045A03DE6 /* XCRemoteSwiftPackageReference "swift-case-paths" */;
+			productName = CasePaths;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2A6B784594DB2A58A95956C1 /* Project object */;
+}

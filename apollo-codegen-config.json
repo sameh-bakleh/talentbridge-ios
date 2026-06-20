@@ -1,0 +1,17 @@
+{
+  "schemaNamespace": "TalentBridgeAPI",
+  "input": {
+    "operationSearchPaths": ["TalentBridge/Core/GraphQL/Operations/**/*.graphql"],
+    "schemaSearchPaths": ["../backend/talentbridge-api/graphql/schema.graphql"]
+  },
+  "output": {
+    "testMocks": { "none": {} },
+    "schemaTypes": {
+      "path": "TalentBridge/Core/GraphQL/Generated",
+      "moduleType": { "embeddedInTarget": { "name": "TalentBridge" } }
+    },
+    "operations": {
+      "inSchemaModule": {}
+    }
+  }
+}
