@@ -1,6 +1,8 @@
 # TalentBridge iOS
 
-Native **Swift 6** recruitment marketplace client — SwiftUI, The Composable Architecture (TCA), and a typed GraphQL client for the paired [TalentBridge API](https://github.com/sameh-bakleh/talentbridge-api).
+A Swift 6 iOS client for TalentBridge, built around clean consumption of the GraphQL backend API: https://github.com/sameh-bakleh/talentbridge-api
+
+> Portfolio project — no real users or production traffic.
 
 [![CI](https://github.com/sameh-bakleh/talentbridge-ios/actions/workflows/ci.yml/badge.svg)](https://github.com/sameh-bakleh/talentbridge-ios/actions/workflows/ci.yml)
 
@@ -8,18 +10,6 @@ Native **Swift 6** recruitment marketplace client — SwiftUI, The Composable Ar
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-native-0d1117?logo=swift&logoColor=F05138)
 ![TCA](https://img.shields.io/badge/TCA-Composable_Architecture-a78bfa)
 ![GraphQL](https://img.shields.io/badge/GraphQL-client-E10098?logo=graphql&logoColor=white)
-![Sentry](https://img.shields.io/badge/Sentry-observability-362D59?logo=sentry&logoColor=white)
-
-## Paired backend
-
-This app is the mobile half of a deliberate **API contract showcase**:
-
-| Repo | Role |
-|------|------|
-| **[talentbridge-api](https://github.com/sameh-bakleh/talentbridge-api)** | Laravel GraphQL API — auth, jobs, applications, admin |
-| **talentbridge-ios** (this repo) | Swift 6 TCA client consuming the same schema |
-
-Run the API locally, then point the app at `http://127.0.0.1:8000/graphql`.
 
 ## Architecture
 
@@ -27,11 +17,10 @@ Run the API locally, then point the app at `http://127.0.0.1:8000/graphql`.
 TalentBridge/
 ├── App/              # Root AppFeature, session shell
 ├── Core/
-│   ├── Networking/   # GraphQLClient (URLSession)
+│   ├── Networking/   # GraphQLClient (URLSession, async/await)
 │   ├── Storage/      # Keychain token store
 │   ├── Dependencies/ # TCA dependency injection
-│   ├── DesignSystem/
-│   └── Observability/# Sentry hooks
+│   └── DesignSystem/
 └── Features/
     ├── Auth/         # Login
     ├── Jobs/         # List + filters
@@ -41,24 +30,27 @@ TalentBridge/
     └── Profile/
 ```
 
-Each feature uses **State / Action / Reducer** with async `.run` effects for GraphQL calls. Views are thin SwiftUI bindings — business logic lives in reducers and the GraphQL client.
+Each feature uses **State / Action / Reducer** (The Composable Architecture). Views are thin SwiftUI bindings; async GraphQL calls run in reducer effects. Dependencies are injected for testability.
 
-## Features
+## How it consumes the GraphQL API
 
-- Login with Sanctum bearer token stored in **Keychain**
-- Jobs list with keyword/city filters, pull-to-refresh
-- Job detail — save/unsave, apply
-- Saved jobs and application status tabs
-- Profile + logout
-- Loading, empty, and error states
+The app talks to **[talentbridge-api](https://github.com/sameh-bakleh/talentbridge-api)** over `POST /graphql` with Sanctum bearer tokens.
 
-## Requirements
+| Concern | Implementation |
+|---------|----------------|
+| **Auth** | `login` mutation → token stored in Keychain |
+| **Jobs** | `jobs` query with keyword/city filters + pagination |
+| **Saved** | `saveJob` / `unsaveJob` mutations |
+| **Apply** | `applyToJob` mutation |
+| **Profile** | `me` query, `logout` mutation |
 
-- Xcode 16+
-- iOS 17+
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+Schema contract: [`graphql/schema.graphql`](graphql/schema.graphql) (mirrors the API repo). Operations are implemented in `GraphQLClient` — Apollo codegen config included for optional migration.
 
-## Setup
+Default base URL (Xcode scheme): `http://127.0.0.1:8000/graphql`
+
+## Build & run
+
+**Requirements:** Xcode 16+, iOS 17+, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 
 ```bash
 brew install xcodegen   # once
@@ -66,12 +58,11 @@ xcodegen generate
 open TalentBridge.xcodeproj
 ```
 
-1. Start [talentbridge-api](https://github.com/sameh-bakleh/talentbridge-api) locally (`php artisan serve`)
-2. Run the **TalentBridge** scheme on a simulator
-3. Scheme env var `GRAPHQL_BASE_URL` = `http://127.0.0.1:8000/graphql` (default)
-4. Sign in: `candidate@talentbridge.demo` / `password`
+1. Start [talentbridge-api](https://github.com/sameh-bakleh/talentbridge-api) locally
+2. Run **TalentBridge** on a simulator
+3. Sign in: `candidate@talentbridge.demo` / `password`
 
-## Build & test (CLI)
+### CLI build & test
 
 ```bash
 xcodegen generate
@@ -89,23 +80,6 @@ xcodebuild test \
   CODE_SIGNING_ALLOWED=NO \
   -skipMacroValidation
 ```
-
-## GraphQL / codegen
-
-Operations match [`talentbridge-api/graphql/schema.graphql`](https://github.com/sameh-bakleh/talentbridge-api/blob/main/graphql/schema.graphql).
-
-The app ships a hand-written `GraphQLClient`. For Apollo iOS codegen, copy the schema from the API repo and run:
-
-```bash
-# after installing Apollo CLI
-./apollo-ios-cli generate --path apollo-codegen-config.json
-```
-
-Update `apollo-codegen-config.json` `schemaSearchPaths` to point at your local clone of `talentbridge-api`.
-
-## Sentry
-
-Set `SENTRY_DSN` in the Xcode scheme environment. Leave empty for local development (SDK stays disabled).
 
 ## License
 
